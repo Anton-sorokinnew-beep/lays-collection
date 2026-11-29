@@ -13,7 +13,10 @@ let currentItem = null;
 let opener = null;
 let searchTimer;
 let lastRandomId = null;
+let randomTrail = null;
 const dialog = $('pack-dialog');
+const previousPack = $('previous-pack');
+const nextPack = $('next-pack');
 const controls = { q: $('search'), country: $('country'), type: $('type'), flavor: $('flavor'), sort: $('sort') };
 
 function syncUrl(item = currentItem?.id || '') {
@@ -249,6 +252,7 @@ function applyFilters() {
   $('filter-count').textContent = count ? String(count) : '';
   renderChips();
   renderGrid();
+  if (dialog.open) updatePackArrows();
   syncUrl();
 }
 
@@ -259,9 +263,54 @@ function reset() {
   applyFilters();
 }
 
-function openPack(item, source = null, updateUrl = true) {
+function packNeighbors() {
+  let index = results.findIndex((item) => item.id === currentItem.id);
+  if (index < 0) {
+    // A variant opened from a thumbnail can sit outside the current search.
+    const variants = variantIndex.get(currentItem.id);
+    index = results.findIndex((item) => variants?.includes(item));
+  }
+  return [results[index - 1], results[index + 1]];
+}
+
+function updatePackArrows() {
+  const [previous, next] = packNeighbors();
+  previousPack.setAttribute('aria-disabled', String(randomTrail ? !randomTrail.length : !previous));
+  nextPack.setAttribute('aria-disabled', String(randomTrail ? items.length < 2 : !next));
+  const nextLabel = randomTrail ? 'Следующая случайная упаковка' : 'Следующая упаковка';
+  nextPack.setAttribute('aria-label', nextLabel);
+  nextPack.title = nextLabel;
+}
+
+function pickRandomPack(excludeId) {
+  const candidates = items.length > 1 ? items.filter((item) => item.id !== excludeId) : items;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+function stepPack(direction) {
+  const button = direction < 0 ? previousPack : nextPack;
+  if (button.getAttribute('aria-disabled') === 'true') return;
+
+  let item;
+  if (!randomTrail) {
+    item = packNeighbors()[direction < 0 ? 0 : 1];
+  } else if (direction < 0) {
+    item = randomTrail.pop();
+  } else {
+    item = pickRandomPack(currentItem.id);
+    randomTrail.push(currentItem);
+  }
+  if (randomTrail) lastRandomId = item.id;
+  openPack(item);
+  $('dialog-content').scrollTop = 0;
+}
+
+function openPack(item, source = null) {
   currentItem = item;
-  if (!dialog.open) opener = source;
+  if (!dialog.open) {
+    opener = source;
+    $('dialog-content').scrollTop = 0;
+  }
   $('dialog-title').textContent = item.flavor;
   $('dialog-country').textContent = `${FLAGS[item.country] || ''} ${countryLabel(item.country)}`;
   $('dialog-type').textContent = item.type;
@@ -274,6 +323,7 @@ function openPack(item, source = null, updateUrl = true) {
   }));
   $('open-photo').href = item.image;
   renderDialogVariants(item);
+  updatePackArrows();
   $('share-status').textContent = '';
   $('share').textContent = 'Скопировать ссылку';
   document.body.style.overflow = 'hidden';
@@ -281,17 +331,26 @@ function openPack(item, source = null, updateUrl = true) {
   const variantRow = $('dialog-variants').querySelector('.variant-thumbs');
   const activeThumb = variantRow?.querySelector('[aria-pressed="true"]');
   if (activeThumb) variantRow.scrollLeft = Math.max(0, activeThumb.offsetLeft + activeThumb.offsetWidth - variantRow.clientWidth + 3);
-  if (updateUrl) syncUrl(item.id);
+  syncUrl(item.id);
 }
 
 dialog.addEventListener('close', () => {
   currentItem = null;
+  randomTrail = null;
   document.body.style.overflow = '';
   $('dialog-image').replaceChildren();
   syncUrl('');
   if (opener?.isConnected) opener.focus({ preventScroll: true });
 });
 $('close-dialog').addEventListener('click', () => dialog.close());
+previousPack.addEventListener('click', () => stepPack(-1));
+nextPack.addEventListener('click', () => stepPack(1));
+dialog.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  stepPack(event.key === 'ArrowLeft' ? -1 : 1);
+});
 dialog.addEventListener('click', (event) => {
   if (event.target !== dialog) return;
   const box = dialog.getBoundingClientRect();
@@ -323,10 +382,10 @@ for (const key of ['country', 'type', 'flavor', 'sort']) {
 $('reset').addEventListener('click', reset);
 $('empty-reset').addEventListener('click', reset);
 $('random-flavor').addEventListener('click', () => {
-  if (!items.length) return;
-  const candidates = items.length > 1 ? items.filter((item) => item.id !== lastRandomId) : items;
-  const item = candidates[Math.floor(Math.random() * candidates.length)];
+  const item = pickRandomPack(lastRandomId);
+  if (!item) return;
   lastRandomId = item.id;
+  randomTrail = [];
   openPack(item, $('random-flavor'));
 });
 $('mobile-filters').addEventListener('click', () => {
@@ -343,11 +402,12 @@ window.addEventListener('popstate', () => {
   if (!data) return;
   const itemId = new URLSearchParams(location.search).get('item');
   state = readState(location.search);
-  if (dialog.open) dialog.close();
+  randomTrail = null;
   restoreControls();
   applyFilters();
   const item = items.find((item) => item.id === itemId);
   if (item) openPack(item);
+  else if (dialog.open) dialog.close();
 });
 
 async function load() {
