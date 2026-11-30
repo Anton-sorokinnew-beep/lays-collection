@@ -1,5 +1,5 @@
-import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=8';
-import photoCrops from './photo-crops.mjs?v=3';
+import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=9';
+import photoCrops from './photo-crops.mjs?v=4';
 
 const $ = (id) => document.getElementById(id);
 const PAGE_SIZE = 24;
@@ -415,7 +415,7 @@ async function load() {
   $('grid').setAttribute('aria-busy', 'true');
   $('result-count').textContent = 'Загрузка…';
   try {
-    const response = await fetch(new URL('./catalog.json?v=7', import.meta.url), { cache: 'no-cache' });
+    const response = await fetch(new URL('./catalog.json?v=8', import.meta.url), { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const loaded = await response.json();
     if (!Array.isArray(loaded.items) || loaded.total !== loaded.items.length) throw new Error('Invalid catalogue');
@@ -427,7 +427,6 @@ async function load() {
     const countries = Object.keys(data.countries).length;
     const types = Object.keys(data.types).length;
     $('countries-stat').textContent = countries;
-    $('countries-label').textContent = plural(countries, ['страна', 'страны', 'стран']);
     $('types-stat').textContent = types;
     $('types-label').textContent = plural(types, ['вид продукта', 'вида продуктов', 'видов продуктов']);
     renderHero();
