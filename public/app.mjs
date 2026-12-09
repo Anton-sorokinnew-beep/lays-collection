@@ -1,5 +1,5 @@
 import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=9';
-import photoCrops from './photo-crops.mjs?v=5';
+import photoCrops from './photo-crops.mjs?v=6';
 
 const $ = (id) => document.getElementById(id);
 const PAGE_SIZE = 24;
@@ -415,7 +415,7 @@ async function load() {
   $('grid').setAttribute('aria-busy', 'true');
   $('result-count').textContent = 'Загрузка…';
   try {
-    const response = await fetch(new URL('./catalog.json?v=10', import.meta.url), { cache: 'no-cache' });
+    const response = await fetch(new URL('./catalog.json?v=11', import.meta.url), { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const loaded = await response.json();
     if (!Array.isArray(loaded.items) || loaded.total !== loaded.items.length) throw new Error('Invalid catalogue');
