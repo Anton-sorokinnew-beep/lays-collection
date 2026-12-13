@@ -146,8 +146,10 @@ test('Addition date sorting uses timestamps rather than catalogue numbers or fil
 test('Variant thumbnails group only the same flavor, chip type and country', () => {
   const originalOrder = items.map(item => item.id);
   const index = indexVariants(items);
-  const onion = items.find(item => item.country === 'Россия' && item.type === 'Классика' && item.flavor === 'Зеленый лук');
-  assert.deepEqual(index.get(onion.id).map(item => item.variant), [1, 2, 3, 4]);
+  const onionDesigns = items.filter(item => item.country === 'Россия' && item.type === 'Классика' && item.flavor === 'Зеленый лук');
+  assert.ok(onionDesigns.length >= 4);
+  onionDesigns.sort((a, b) => a.variant - b.variant || a.number - b.number);
+  assert.deepEqual(index.get(onionDesigns[0].id), onionDesigns);
   for (const item of items) {
     const group = index.get(item.id);
     assert.ok(group.some(variant => variant.id === item.id));
