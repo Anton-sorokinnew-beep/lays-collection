@@ -35,6 +35,25 @@
 .variant-picker--dialog .variant-thumb{flex-basis:54px;width:54px;height:77px}
 @media(max-width:620px){.variant-picker--card{margin:0 11px 13px;padding-top:9px}.variant-picker--card .variant-picker-label{font-size:9px}.variant-thumbs{gap:6px}.dialog-variants{margin-bottom:20px}.variant-picker--dialog .variant-picker-label{font-size:11px}}
 
+.hero-photo {
+  appearance: none;
+  padding: 0;
+  transition: border-color .16s, box-shadow .16s, translate .16s;
+}
+.hero-photo-center { z-index: 1; }
+.hero-sticker, .art-spark { z-index: 2; pointer-events: none; }
+.hero-photo:focus-visible { z-index: 3; }
+.hero-photo:focus-visible, .hero-photo:active { border-color: var(--yellow); }
+@media (hover: hover) {
+  .hero-photo:hover {
+    border-color: var(--yellow);
+    box-shadow: 0 16px 34px #66481838;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-photo:hover { translate: 0 -4px; }
+}
+
 /* Fit the photo's cropped area inside the existing frame at every screen size. */
 .pack-photo {
   position: absolute;

@@ -88,9 +88,12 @@ function renderHero() {
   const photos = pickHeroPhotos(items, previous);
   ['hero-left', 'hero-right', 'hero-center'].forEach((id, index) => {
     const photo = photos[index];
-    const frame = $(id);
-    frame.replaceChildren();
-    if (photo) frame.append(packPhoto(photo));
+    const button = $(id);
+    button.hidden = !photo;
+    if (!photo) return;
+    button.replaceChildren(packPhoto(photo));
+    button.setAttribute('aria-label', `Открыть карточку «${photo.flavor}», ${countryLabel(photo.country)}, ${photo.type}, вариант ${photo.variant}`);
+    button.onclick = () => openRandomPack(photo, button);
   });
   try {
     localStorage.setItem(storageKey, JSON.stringify(photos.map((item) => item.flavor)));
@@ -287,6 +290,12 @@ function pickRandomPack(excludeId) {
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
+function openRandomPack(item, source) {
+  lastRandomId = item.id;
+  randomTrail = [];
+  openPack(item, source);
+}
+
 function stepPack(direction) {
   const button = direction < 0 ? previousPack : nextPack;
   if (button.getAttribute('aria-disabled') === 'true') return;
@@ -383,10 +392,7 @@ $('reset').addEventListener('click', reset);
 $('empty-reset').addEventListener('click', reset);
 $('random-flavor').addEventListener('click', () => {
   const item = pickRandomPack(lastRandomId);
-  if (!item) return;
-  lastRandomId = item.id;
-  randomTrail = [];
-  openPack(item, $('random-flavor'));
+  if (item) openRandomPack(item, $('random-flavor'));
 });
 $('mobile-filters').addEventListener('click', () => {
   const open = $('filter-panel').classList.toggle('is-open');
