@@ -11,7 +11,7 @@
   <title>Коллекция Lay’s — фотокаталог</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=12">
-  <script type="module" src="./app.mjs?v=22"></script>
+  <script type="module" src="./app.mjs?v=23"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -80,7 +80,7 @@
       <div id="active-filters" class="active-filters" aria-label="Выбранные фильтры"></div>
       <div class="catalog-toolbar">
         <div class="results-title"><h2 id="catalog-title">Все упаковки</h2><span id="result-count" role="status" aria-live="polite">Загрузка…</span></div>
-        <label class="sort-label" for="sort"><span>Сортировка:</span><select id="sort"><option value="name">По названию</option><option value="country">По странам</option><option value="number">По каталогу</option><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select></label>
+        <label class="sort-label" for="sort"><span>Сортировка:</span><select id="sort"><option value="name">По названию</option><option value="country">По странам</option><option value="number">По каталогу</option><option value="newest" selected>Сначала новые</option><option value="oldest">Сначала старые</option></select></label>
       </div>
       <div id="grid" class="grid" aria-busy="true"></div>
       <div id="empty-state" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>Пока нет совпадений</h3><p>Попробуй другой запрос или сбрось фильтры.</p><button type="button" id="empty-reset" class="yellow-button">Показать всю коллекцию</button></div>

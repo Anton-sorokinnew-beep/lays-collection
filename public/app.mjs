@@ -1,4 +1,4 @@
-import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=9';
+import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=10';
 import photoCrops from './photo-crops.mjs?v=10';
 
 const $ = (id) => document.getElementById(id);
@@ -261,7 +261,7 @@ function applyFilters() {
 
 function reset() {
   clearTimeout(searchTimer);
-  state = { q: '', country: '', type: '', flavor: '', sort: 'name' };
+  state = readState('');
   restoreControls();
   applyFilters();
 }

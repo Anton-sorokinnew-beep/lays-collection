@@ -7,7 +7,7 @@ import { FLAGS, selectItems, facetCounts, indexVariants, normalize, pickHeroPhot
 
 const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));
 const items = data.items;
-const blank = { q: '', country: '', type: '', flavor: '', sort: 'name' };
+const blank = { q: '', country: '', type: '', flavor: '', sort: 'newest' };
 
 test('Every catalogue entry has two photos, valid metadata and a unique ID', () => {
   assert.ok(items.length > 0);
@@ -40,7 +40,7 @@ test('Combined filters agree with the source and preserve different packaging va
       assert.equal(selectItems(items, { ...blank, country, type }).length, items.filter((i) => i.country === country && i.type === type).length);
     }
   }
-  const cheese = selectItems(items, { ...blank, country: 'Россия', type: 'Классика', flavor: 'Сыр' });
+  const cheese = selectItems(items, { ...blank, country: 'Россия', type: 'Классика', flavor: 'Сыр', sort: 'name' });
   assert.equal(cheese.length, 5);
   assert.deepEqual(cheese.map((i) => i.variant), [1, 2, 3, 4, 5]);
 });
@@ -73,9 +73,20 @@ test('The hero collage fills available slots without repeating a flavor', () => 
 test('Shared search links round-trip Cyrillic and special characters', () => {
   const state = { q: 'сыр & перец', country: 'Россия', type: 'Классика', flavor: 'Сыр', sort: 'country' };
   assert.deepEqual(readState('?' + stateParams(state, items[0].id)), state);
-  assert.equal(readState('?sort=invalid').sort, 'name');
+});
+
+test('The catalogue defaults to newest and preserves explicit sort choices in links', () => {
   assert.deepEqual(readState(''), blank);
+  assert.equal(readState('?sort=invalid').sort, 'newest');
+  assert.equal(readState('?q=сыр').sort, 'newest');
+  assert.equal(readState('?item=' + items[0].id).sort, 'newest');
+  assert.equal(stateParams(blank), '');
+  assert.equal(stateParams({ ...blank, sort: 'name' }), 'sort=name');
   assert.equal(selectItems(items, blank).length, items.length);
+  for (const sort of ['name', 'country', 'number', 'newest', 'oldest']) {
+    const state = { ...blank, sort, country: 'Китай' };
+    assert.deepEqual(readState('?' + stateParams(state)), state);
+  }
 });
 
 test('Russian counters use correct forms', () => {
@@ -134,13 +145,9 @@ test('Addition date sorting uses timestamps rather than catalogue numbers or fil
     { ...items[0], id: 'old', number: 100, addedAt: '2026-11-08T18:06:56Z' },
     { ...items[0], id: 'new', number: 1, addedAt: '2026-11-10T10:00:00Z' },
   ];
-  assert.deepEqual(selectItems(sample, { ...blank, sort: 'newest' }).map(i => i.id), ['new', 'middle', 'old']);
+  assert.deepEqual(selectItems(sample, readState('')).map(i => i.id), ['new', 'middle', 'old']);
   assert.deepEqual(selectItems(sample, { ...blank, sort: 'oldest' }).map(i => i.id), ['old', 'middle', 'new']);
   assert.deepEqual(sample.map(i => i.id), ['middle', 'old', 'new']);
-  for (const sort of ['newest', 'oldest']) {
-    const state = { ...blank, sort, country: 'Китай' };
-    assert.deepEqual(readState('?' + stateParams(state)), state);
-  }
 });
 
 test('Variant thumbnails group only the same flavor, chip type and country', () => {

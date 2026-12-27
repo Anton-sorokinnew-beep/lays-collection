@@ -66,6 +66,7 @@ export function pickHeroPhotos(items, previousFlavors = [], random = Math.random
 }
 
 const FILTER_FIELDS = ['country', 'type', 'flavor'];
+const DEFAULT_SORT = 'newest';
 
 function matchesItem(item, state, terms, ignoredField = '') {
   return FILTER_FIELDS.every((field) => field === ignoredField || !state[field] || item[field] === state[field]) &&
@@ -100,13 +101,20 @@ export function selectItems(items, state) {
 
 export function readState(search) {
   const params = new URLSearchParams(search);
-  return { q: (params.get('q') || '').slice(0, 300), country: params.get('country') || '', type: params.get('type') || '', flavor: params.get('flavor') || '', sort: ['name', 'country', 'number', 'newest', 'oldest'].includes(params.get('sort')) ? params.get('sort') : 'name' };
+  const sort = params.get('sort');
+  return {
+    q: (params.get('q') || '').slice(0, 300),
+    country: params.get('country') || '',
+    type: params.get('type') || '',
+    flavor: params.get('flavor') || '',
+    sort: ['name', 'country', 'number', 'newest', 'oldest'].includes(sort) ? sort : DEFAULT_SORT,
+  };
 }
 
 export function stateParams(state, item = '') {
   const params = new URLSearchParams();
   for (const key of ['q', 'country', 'type', 'flavor']) if (state[key]) params.set(key, state[key]);
-  if (state.sort !== 'name') params.set('sort', state.sort);
+  if (state.sort !== DEFAULT_SORT) params.set('sort', state.sort);
   if (item) params.set('item', item);
   return params.toString();
 }
