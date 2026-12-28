@@ -11,8 +11,8 @@
   <title>Коллекция Lay’s — фотокаталог</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=1"></script>
-  <link rel="stylesheet" href="./styles.css?v=13">
-  <script type="module" src="./app.mjs?v=23"></script>
+  <link rel="stylesheet" href="./styles.css?v=14">
+  <script type="module" src="./app.mjs?v=24"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -23,7 +23,9 @@
         <span>Коллекция <b>Lay’s</b></span>
       </a>
       <nav aria-label="Основная навигация">
-        <a class="nav-link active" href="#catalog">Каталог</a>
+        <a class="nav-link active" href="#catalog" aria-current="location">Каталог</a>
+        <a class="nav-link" href="#spoilers">Спойлеры</a>
+        <a class="nav-link" href="#wishes">Желания</a>
         <a class="nav-link" href="#about">О коллекции</a>
       </nav>
       <div class="header-actions">
@@ -97,12 +99,34 @@
       <noscript><p class="noscript">Для поиска и просмотра фотокаталога включи JavaScript в браузере.</p></noscript>
     </section>
 
+    <section id="spoilers" class="collection-list wrap" aria-labelledby="spoilers-title">
+      <div class="list-symbol" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/>
+        </svg>
+      </div>
+      <h1 id="spoilers-title"><span>Спойлеры</span></h1>
+      <p class="hero-description">Здесь появятся упаковки, которые я уже заказал. Когда они приедут, добавлю их в каталог.</p>
+      <a class="yellow-button" href="#catalog">Перейти в каталог</a>
+    </section>
+
+    <section id="wishes" class="collection-list wrap" aria-labelledby="wishes-title">
+      <div class="list-symbol" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21 3.8 12.8a5.7 5.7 0 0 1 8.2-8 5.7 5.7 0 0 1 8.2 8Z"/>
+        </svg>
+      </div>
+      <h1 id="wishes-title"><span>Желания</span></h1>
+      <p class="hero-description">Здесь появятся вкусы и варианты упаковок, которые я хочу найти и купить.</p>
+      <a class="yellow-button" href="#catalog">Перейти в каталог</a>
+    </section>
+
     <section id="about" class="about wrap" aria-labelledby="about-title">
       <div><p class="eyebrow">МАЛЕНЬКИЕ УПАКОВКИ, БОЛЬШАЯ ГЕОГРАФИЯ</p><h2 id="about-title">У каждого вкуса —<br>своя история.</h2></div>
       <div class="about-copy"><p>Я собираю упаковки Lay’s из разных стран: от привычного сыра до вкусов, которые сложно представить. Этот каталог помогает увидеть коллекцию целиком и быстро найти нужную упаковку.</p><p>Каждая карточка — отдельная упаковка из коллекции. У одного вкуса бывает несколько вариантов оформления: они показаны отдельно.</p><span class="updated" id="updated"></span></div>
     </section>
   </main>
-  <footer class="footer wrap"><span class="footer-brand">Коллекция Lay’s</span><span>Личная коллекция. Неофициальный сайт.</span><a class="instagram-link" href="https://www.instagram.com/lays_world_collection/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @lays_world_collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@lays_world_collection</span></a><a href="#">Наверх <span aria-hidden="true">↑</span></a></footer>
+  <footer class="footer wrap"><span class="footer-brand">Коллекция Lay’s</span><span>Личная коллекция. Неофициальный сайт.</span><a class="instagram-link" href="https://www.instagram.com/lays_world_collection/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @lays_world_collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@lays_world_collection</span></a><a id="back-to-top" href="#">Наверх <span aria-hidden="true">↑</span></a></footer>
 
   <dialog id="pack-dialog" class="pack-dialog" aria-labelledby="dialog-title">
     <button id="close-dialog" class="dialog-close" type="button" aria-label="Закрыть карточку" autofocus>×</button>

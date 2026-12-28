@@ -19,6 +19,21 @@ const previousPack = $('previous-pack');
 const nextPack = $('next-pack');
 const controls = { q: $('search'), country: $('country'), type: $('type'), flavor: $('flavor'), sort: $('sort') };
 
+function updateNavigation() {
+  const section = location.hash || '#catalog';
+  const activeList = $(section.slice(1))?.classList.contains('collection-list');
+  $('back-to-top').setAttribute('href', activeList ? section : '#');
+  for (const link of document.querySelectorAll('.nav-link')) {
+    const active = link.hash === section;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+window.addEventListener('hashchange', updateNavigation);
+updateNavigation();
+
 function syncUrl(item = currentItem?.id || '') {
   const query = stateParams(state, item);
   history.replaceState(null, '', `${location.pathname}${query ? '?' + query : ''}${location.hash}`);
@@ -400,13 +415,17 @@ $('mobile-filters').addEventListener('click', () => {
 });
 $('load-more').addEventListener('click', () => { visibleCount += PAGE_SIZE; renderGrid(true); });
 document.addEventListener('keydown', (event) => {
-  if (event.key === '/' && !dialog.open && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
-    event.preventDefault(); controls.q.focus();
-  }
+  if (event.key !== '/' || dialog.open || document.querySelector('.collection-list:target')) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+  event.preventDefault();
+  controls.q.focus();
 });
 window.addEventListener('popstate', () => {
   if (!data) return;
-  const itemId = new URLSearchParams(location.search).get('item');
+  const params = new URLSearchParams(location.search);
+  // Navigating between sections should preserve the loaded cards and filters.
+  if (params.toString() === stateParams(state, currentItem?.id)) return;
+  const itemId = params.get('item');
   state = readState(location.search);
   randomTrail = null;
   restoreControls();
