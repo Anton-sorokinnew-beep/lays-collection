@@ -1,1 +1,67 @@
-{"items":[]}
+{
+  "items": [
+    {
+      "id": "9854c2b29411025a",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Сливочная карбонара · Holiday Edition",
+      "image": "images/lists/9854c2b29411025a.webp"
+    },
+    {
+      "id": "29b43b93a405c50a",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Солёные жареные фисташки · Limited Edition",
+      "image": "images/lists/29b43b93a405c50a.webp"
+    },
+    {
+      "id": "25e15c86356e376f",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Чипсы с медово-горчичным соусом",
+      "image": "images/lists/25e15c86356e376f.webp"
+    },
+    {
+      "id": "4f7bd0c9a003f24c",
+      "country": "Турция",
+      "type": "Мультизлаковые крекеры",
+      "flavor": "Сыр и красный перец",
+      "image": "images/lists/4f7bd0c9a003f24c.webp"
+    },
+    {
+      "id": "fc58f7f5cc2c3f50",
+      "country": "Китай",
+      "type": "Картофельные крекеры",
+      "flavor": "Жареная говядина вагю",
+      "image": "images/lists/fc58f7f5cc2c3f50.webp"
+    },
+    {
+      "id": "22374fea788ea55e",
+      "country": "Турция",
+      "type": "Из печи",
+      "flavor": "Овощи на гриле",
+      "image": "images/lists/22374fea788ea55e.webp"
+    },
+    {
+      "id": "c05a9c641009e7c2",
+      "country": "Россия",
+      "type": "Классика",
+      "flavor": "Зелёный лук",
+      "image": "images/lists/c05a9c641009e7c2.webp"
+    },
+    {
+      "id": "159b890d737ab00d",
+      "country": "Россия",
+      "type": "Классика",
+      "flavor": "Краб · Новый год вокруг света",
+      "image": "images/lists/159b890d737ab00d.webp"
+    },
+    {
+      "id": "f2383b616289254c",
+      "country": "Россия",
+      "type": "Классика",
+      "flavor": "Краб",
+      "image": "images/lists/f2383b616289254c.webp"
+    }
+  ]
+}
