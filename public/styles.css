@@ -253,6 +253,70 @@ main:has(> .collection-list:target) {
 }
 .collection-list .yellow-button { text-decoration: none; }
 
+/* Keep the list obscured even before the dialog opens on a direct link. */
+#spoilers[inert] { filter: blur(18px); }
+html:has(#spoiler-warning[open]) { overflow: hidden; }
+#spoiler-warning {
+  width: min(440px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(24px, 5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--surface, #fffdfa);
+  box-shadow: 0 22px 80px #211a1238;
+  text-align: center;
+}
+#spoiler-warning::backdrop {
+  background: #211a1259;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+[data-theme="dark"] #spoiler-warning::backdrop { background: #08070580; }
+#spoiler-warning .list-symbol {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  transform: none;
+}
+#spoiler-warning .list-symbol svg { width: 34px; height: 34px; }
+#spoiler-warning-title {
+  margin: 0;
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#spoiler-warning-text {
+  margin: 12px auto 26px;
+  max-width: 35ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #655f54;
+  text-wrap: balance;
+}
+[data-theme="dark"] #spoiler-warning-text { color: var(--muted); }
+.spoiler-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+#leave-spoilers {
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--edge, #d9d1bf);
+  border-radius: 9px;
+}
+#leave-spoilers:hover { background: var(--raised, #f3eddf); }
+@media (max-width: 440px) {
+  .spoiler-actions { grid-template-columns: 1fr; gap: 10px; }
+}
+
 /* Dark palette. Keep the packaging photos and yellow accents in their original colors. */
 :root[data-theme="dark"] {
   color-scheme: dark;

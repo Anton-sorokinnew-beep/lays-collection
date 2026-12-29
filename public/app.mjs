@@ -20,8 +20,47 @@ const previousPack = $('previous-pack');
 const nextPack = $('next-pack');
 const controls = { q: $('search'), country: $('country'), type: $('type'), flavor: $('flavor'), sort: $('sort') };
 
+const spoilers = $('spoilers');
+const spoilerWarning = $('spoiler-warning');
+
+function warnAboutSpoilers() {
+  spoilers.inert = true;
+  spoilerWarning.showModal();
+}
+
+$('show-spoilers').addEventListener('click', () => {
+  spoilerWarning.close();
+  spoilers.inert = false;
+  $('spoilers-title').focus({ preventScroll: true });
+});
+
+function leaveSpoilers(event) {
+  event.preventDefault();
+  location.replace('#catalog');
+}
+
+$('leave-spoilers').addEventListener('click', leaveSpoilers);
+spoilerWarning.addEventListener('cancel', leaveSpoilers);
+// A direct fragment jump can move focus out of the dialog during page load.
+window.addEventListener('load', () => {
+  if (spoilerWarning.open && document.activeElement === document.body) $('show-spoilers').focus();
+});
+
+// Clicking the active tab again doesn't fire hashchange.
+document.querySelector('.nav-link[href="#spoilers"]').addEventListener('click', (event) => {
+  if (location.hash !== '#spoilers' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  warnAboutSpoilers();
+});
+
 function updateNavigation() {
   const section = location.hash || '#catalog';
+  if (section === '#spoilers') {
+    warnAboutSpoilers();
+  } else {
+    spoilers.inert = true;
+    spoilerWarning.close();
+  }
   const activeList = $(section.slice(1))?.classList.contains('collection-list');
   if (activeList) loadList(section.slice(1));
   $('back-to-top').setAttribute('href', activeList ? section : '#');
