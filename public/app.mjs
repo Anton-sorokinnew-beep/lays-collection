@@ -1,5 +1,6 @@
 import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=10';
 import photoCrops from './photo-crops.mjs?v=11';
+import { setupCheck } from './check/check.mjs';
 
 const $ = (id) => document.getElementById(id);
 const PAGE_SIZE = 24;
@@ -22,12 +23,33 @@ const controls = { q: $('search'), country: $('country'), type: $('type'), flavo
 function updateNavigation() {
   const section = location.hash || '#catalog';
   const activeList = $(section.slice(1))?.classList.contains('collection-list');
+  if (activeList) loadList(section.slice(1));
   $('back-to-top').setAttribute('href', activeList ? section : '#');
   for (const link of document.querySelectorAll('.nav-link')) {
     const active = link.hash === section;
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
+  }
+}
+
+async function loadList(status) {
+  const section = $(status);
+  if (section.dataset.loaded) return;
+  section.dataset.loaded = 'true';
+  const description = section.querySelector('.hero-description');
+  try {
+    const response = await fetch('./' + status + '.json', {cache: 'no-cache'});
+    if (!response.ok) throw new Error('List unavailable');
+    const list = await response.json();
+    if (!list.items.length) return;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    grid.replaceChildren(...list.items.map(item => card(item, true)));
+    description.replaceWith(grid);
+  } catch {
+    delete section.dataset.loaded;
+    description.textContent = 'Не удалось загрузить список. Обнови страницу.';
   }
 }
 
@@ -169,17 +191,29 @@ function renderDialogVariants(item) {
   if (picker) host.append(picker);
 }
 
-function card(item) {
+function card(item, pending = false) {
   const article = document.createElement('article');
   article.className = 'card';
   article.dataset.itemId = item.id;
-  const button = document.createElement('button');
-  button.type = 'button';
+  const button = document.createElement(pending ? 'a' : 'button');
   button.className = 'card-button';
-  button.setAttribute('aria-label', `${item.flavor}, ${countryLabel(item.country)}, ${item.type}, вариант ${item.variant}. Открыть фото`);
+  const variantLabel = pending ? '' : ', вариант ' + item.variant;
+  button.setAttribute('aria-label', `${item.flavor}, ${countryLabel(item.country)}, ${item.type}${variantLabel}. Открыть фото`);
   const photo = document.createElement('div');
   photo.className = 'card-image';
-  photo.append(packPhoto(item, { alt: `Lay’s — ${item.flavor}, ${countryLabel(item.country)}`, lazy: true }));
+  if (pending) {
+    if (!/^images\/[\w./-]+\.(?:webp|jpe?g|png)(?:\?v=[a-f0-9]+)?$/i.test(item.image)) throw new Error('Invalid image');
+    button.href = item.image;
+    const image = new Image();
+    image.alt = item.flavor;
+    image.loading = 'lazy';
+    image.src = item.image;
+    photo.append(image);
+  } else {
+    button.type = 'button';
+    button.addEventListener('click', () => openPack(item, button));
+    photo.append(packPhoto(item, { alt: `Lay’s — ${item.flavor}, ${countryLabel(item.country)}`, lazy: true }));
+  }
   if (item.variant > 1) {
     const variant = document.createElement('span');
     variant.className = 'card-variant';
@@ -211,8 +245,8 @@ function card(item) {
   meta.append(country, dot, type);
   body.append(title, meta);
   button.append(photo, body);
-  button.addEventListener('click', () => openPack(item, button));
   article.append(button);
+  if (pending) return article;
   const picker = variantPicker(item, 'card');
   if (picker) article.append(picker);
   return article;
@@ -415,7 +449,7 @@ $('mobile-filters').addEventListener('click', () => {
 });
 $('load-more').addEventListener('click', () => { visibleCount += PAGE_SIZE; renderGrid(true); });
 document.addEventListener('keydown', (event) => {
-  if (event.key !== '/' || dialog.open || document.querySelector('.collection-list:target')) return;
+  if (event.key !== '/' || document.querySelector('dialog[open], .collection-list:target')) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
   event.preventDefault();
   controls.q.focus();
@@ -463,6 +497,7 @@ async function load() {
     const sharedItem = items.find((item) => item.id === itemId);
     if (sharedItem) openPack(sharedItem);
     $('random-flavor').disabled = items.length === 0;
+    setupCheck(items, openPack);
   } catch (error) {
     $('grid').setAttribute('aria-busy', 'false');
     $('error-state').hidden = false;

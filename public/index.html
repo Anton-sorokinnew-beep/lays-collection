@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9ca32">
   <meta name="description" content="Личная коллекция упаковок Lay’s со всего мира. Фотографии, поиск по вкусу и фильтры по стране и виду продукта.">
@@ -12,7 +13,8 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=1"></script>
   <link rel="stylesheet" href="./styles.css?v=14">
-  <script type="module" src="./app.mjs?v=25"></script>
+  <link rel="stylesheet" href="./check/check.css?v=1">
+  <script type="module" src="./app.mjs?v=26"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -53,6 +55,10 @@
           <div class="stat"><strong id="types-stat">—</strong><span id="types-label">видов продуктов</span></div>
         </div>
         <div class="hero-actions">
+          <button id="check-pack" class="yellow-button" type="button" aria-haspopup="dialog" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+            Проверить упаковку
+          </button>
           <button id="random-flavor" class="random-button" type="button" title="Открыть случайную упаковку из всей коллекции" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4 0 8 12 12 12h3M17 14l4 4-4 4M3 18h3c1.5 0 3-1.7 4.5-4M13.5 10C15 7.7 16.5 6 18 6h3M17 2l4 4-4 4"/></svg>
             Случайный вкус
@@ -127,6 +133,51 @@
     </section>
   </main>
   <footer class="footer wrap"><span class="footer-brand">Коллекция Lay’s</span><span>Личная коллекция. Неофициальный сайт.</span><a class="instagram-link" href="https://www.instagram.com/lays_world_collection/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @lays_world_collection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@lays_world_collection</span></a><a id="back-to-top" href="#">Наверх <span aria-hidden="true">↑</span></a></footer>
+
+  <dialog id="photo-check" aria-labelledby="check-title">
+    <button id="check-close" type="button" class="dialog-close" aria-label="Закрыть проверку">×</button>
+    <h2 id="check-title">Проверить упаковку</h2>
+    <div id="check-body">
+      <div id="check-input">
+        <div id="check-drop">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="7" width="40" height="34" rx="6"/><path d="m5 34 10-10 8 7 11-13 10 12"/><circle cx="16" cy="17" r="3.5"/></svg>
+          <strong>Покажи пачку с лицевой стороны</strong>
+          <span class="desktop-hint">Перетащи фото сюда или вставь из буфера обмена</span>
+          <div class="check-actions">
+            <button type="button" class="yellow-button" id="check-pick">Выбрать фото</button>
+            <button type="button" class="random-button" id="check-camera">Снять фото</button>
+          </div>
+          <small>JPEG, PNG или WebP до 15 МБ</small>
+        </div>
+        <input hidden type="file" id="check-file" accept="image/jpeg,image/png,image/webp">
+        <input hidden type="file" id="check-shot" accept="image/*" capture="environment">
+        <div id="check-preview" hidden>
+          <div id="check-frame">
+            <canvas id="check-canvas" width="1" height="1" aria-label="Выбранное фото"></canvas>
+            <div id="check-rect" hidden></div>
+          </div>
+          <div class="check-actions">
+            <button type="button" id="check-crop" class="random-button" aria-pressed="false">Выделить пачку</button>
+            <button type="button" id="check-change" class="random-button">Другое фото</button>
+          </div>
+          <p id="check-hint" hidden>Обведи одну пачку пальцем или мышью.</p>
+        </div>
+      </div>
+      <section id="check-results" hidden aria-live="polite">
+        <h3 id="check-verdict"></h3>
+        <p id="check-details"></p>
+        <div id="check-list"></div>
+      </section>
+    </div>
+    <p id="check-file-error" role="alert"></p>
+    <div class="check-feedback" role="status">
+      <progress id="check-progress" max="100" aria-label="Ход проверки"></progress>
+      <span id="check-status"></span>
+      <button id="check-retry" type="button" class="random-button" hidden>Повторить загрузку</button>
+    </div>
+    <button type="button" id="check-run" class="yellow-button" disabled hidden>Проверить</button>
+    <p class="check-privacy">Фотография обрабатывается на вашем устройстве и никуда не отправляется.</p>
+  </dialog>
 
   <dialog id="pack-dialog" class="pack-dialog" aria-labelledby="dialog-title">
     <button id="close-dialog" class="dialog-close" type="button" aria-label="Закрыть карточку" autofocus>×</button>

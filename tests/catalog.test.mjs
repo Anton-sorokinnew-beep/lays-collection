@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import './photo-check.test.mjs';
 import { FLAGS, selectItems, facetCounts, indexVariants, normalize, pickHeroPhotos, readState, stateParams, plural } from '../public/core.mjs';
 
 const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url)));

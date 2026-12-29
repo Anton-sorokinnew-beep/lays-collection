@@ -82,6 +82,8 @@ def export_images(job):
 
 
 def build(source_root, catalog):
+    from photo_index import build_index
+
     output = SITE / "public/catalog.json"
     previous = json.loads(output.read_text(encoding="utf-8")) if output.exists() else {"items": []}
     added_dates = {item["id"]: item.get("addedAt") or INITIAL_PUBLISHED_AT for item in previous["items"]}
@@ -139,6 +141,7 @@ def build(source_root, catalog):
         "types": dict(sorted(Counter(i["type"] for i in items).items())),
         "items": items,
     }
+    build_index(data)
     temporary = output.with_suffix(".tmp")
     temporary.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     temporary.replace(output)
