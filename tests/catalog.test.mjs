@@ -10,6 +10,28 @@ const data = JSON.parse(readFileSync(new URL('../public/catalog.json', import.me
 const items = data.items;
 const blank = { q: '', country: '', type: '', flavor: '', sort: 'newest' };
 
+test('Wishlist photos and Ozon listings identify distinct packs outside the collection and incoming list', () => {
+  const wishes = JSON.parse(readFileSync(new URL('../public/wishes.json', import.meta.url))).items;
+  const spoilers = JSON.parse(readFileSync(new URL('../public/spoilers.json', import.meta.url))).items;
+  const existing = new Set([...items, ...spoilers].map(item => item.id));
+  const links = new Set();
+  const skus = new Set();
+  for (const wish of wishes) {
+    assert.ok(!existing.has(wish.id), wish.id);
+    existing.add(wish.id);
+    assert.ok(wish.country && wish.type && wish.flavor);
+    assert.equal(wish.image, `images/lists/${wish.id}.webp`);
+    if (!wish.ozonUrl) continue;
+    assert.match(wish.ozonUrl, /^https:\/\/ozon\.ru\/t\/[A-Za-z0-9]+$/);
+    assert.match(wish.ozonSku, /^\d+$/);
+    assert.ok(!links.has(wish.ozonUrl) && !skus.has(wish.ozonSku));
+    links.add(wish.ozonUrl);
+    skus.add(wish.ozonSku);
+    assert.ok(wish.weightGrams > 0);
+    if (wish.packCount) assert.ok(Number.isInteger(wish.packCount) && wish.packCount > 1);
+  }
+});
+
 test('Every catalogue entry has two photos, valid metadata and a unique ID', () => {
   assert.ok(items.length > 0);
   assert.equal(data.total, items.length);

@@ -84,12 +84,46 @@ async function loadList(status) {
     if (!list.items.length) return;
     const grid = document.createElement('div');
     grid.className = 'grid';
-    grid.replaceChildren(...list.items.map(item => card(item, true)));
+    if (status === 'wishes') setupWishes(list.items, grid);
+    else grid.replaceChildren(...list.items.map(item => card(item, true)));
     description.replaceWith(grid);
   } catch {
     delete section.dataset.loaded;
     description.textContent = 'Не удалось загрузить список. Обнови страницу.';
   }
+}
+
+function setupWishes(wishes, grid) {
+  const filters = { country: '', type: '', flavor: '' };
+  const reset = $('wish-reset');
+  const cards = wishes.map(item => card(item, true));
+  grid.append(...cards);
+  function update() {
+    updateFilterOptions(wishes, filters, 'wish-');
+    let count = 0;
+    wishes.forEach((item, index) => {
+      cards[index].hidden = Object.entries(filters).some(([key, value]) => value && item[key] !== value);
+      if (!cards[index].hidden) count++;
+    });
+    reset.disabled = !Object.values(filters).some(Boolean);
+    $('wish-count').textContent = reset.disabled
+      ? `${count} ${plural(count, ['упаковка', 'упаковки', 'упаковок'])}`
+      : `Показано ${count} из ${wishes.length}`;
+  }
+  for (const key of Object.keys(filters)) {
+    const select = $('wish-' + key);
+    select.addEventListener('change', () => {
+      filters[key] = select.value;
+      update();
+    });
+  }
+  reset.addEventListener('click', () => {
+    for (const key of Object.keys(filters)) filters[key] = '';
+    update();
+    $('wish-country').focus({ preventScroll: true });
+  });
+  update();
+  $('wish-tools').hidden = false;
 }
 
 window.addEventListener('hashchange', updateNavigation);
@@ -100,14 +134,12 @@ function syncUrl(item = currentItem?.id || '') {
   history.replaceState(null, '', `${location.pathname}${query ? '?' + query : ''}${location.hash}`);
 }
 
-function fillSelect(id, values, allLabel, label = (value) => value) {
-  const select = $(id);
+function fillSelect(select, selected, values, allLabel, label = (value) => value) {
   select.replaceChildren(new Option(allLabel, ''));
-  const sortLabel = id === 'country' ? countryLabel : (value) => value;
+  const sortLabel = select.id.endsWith('country') ? countryLabel : (value) => value;
   for (const [value, count] of Object.entries(values).sort(([a], [b]) => compare(sortLabel(a), sortLabel(b)))) {
     select.add(new Option(`${label(value)} (${count})`, value));
   }
-  const selected = state[id];
   // Keep an unavailable selection explicit for stale links or a search with no matches.
   if (selected && !Object.hasOwn(values, selected)) select.add(new Option(`${label(selected)} (0)`, selected));
   select.value = selected;
@@ -117,11 +149,11 @@ function restoreControls() {
   for (const [key, element] of Object.entries(controls)) element.value = state[key];
 }
 
-function updateFilterOptions() {
-  const counts = facetCounts(items, state);
-  fillSelect('country', counts.country, 'Все страны', (country) => `${FLAGS[country] || ''} ${countryLabel(country)}`);
-  fillSelect('type', counts.type, 'Все виды');
-  fillSelect('flavor', counts.flavor, 'Все вкусы');
+function updateFilterOptions(source = items, filters = state, prefix = '') {
+  const counts = facetCounts(source, filters);
+  fillSelect($(prefix + 'country'), filters.country, counts.country, 'Все страны', (country) => `${FLAGS[country] || ''} ${countryLabel(country)}`);
+  fillSelect($(prefix + 'type'), filters.type, counts.type, 'Все виды');
+  fillSelect($(prefix + 'flavor'), filters.flavor, counts.flavor, 'Все вкусы');
 }
 
 function packPhoto(item, { full = false, alt = '', lazy = false } = {}) {
@@ -282,10 +314,27 @@ function card(item, pending = false) {
   const type = document.createElement('span');
   type.textContent = item.type;
   meta.append(country, dot, type);
+  if (pending && item.ozonUrl && item.weightGrams) {
+    const weight = item.weightGrams.toLocaleString('ru-RU') + ' г';
+    const size = item.packCount > 1 ? `${item.packCount} × ${weight}` : weight;
+    type.textContent += ' · ' + size;
+  }
   body.append(title, meta);
   button.append(photo, body);
   article.append(button);
-  if (pending) return article;
+  if (pending) {
+    if (/^https:\/\/ozon\.ru\/t\/[A-Za-z0-9]+$/.test(item.ozonUrl)) {
+      const link = document.createElement('a');
+      link.className = 'wish-link';
+      link.href = item.ozonUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `На Ozon — ${item.flavor}, ${countryLabel(item.country)}, ${item.type}`);
+      link.textContent = 'На Ozon ↗';
+      article.append(link);
+    }
+    return article;
+  }
   const picker = variantPicker(item, 'card');
   if (picker) article.append(picker);
   return article;

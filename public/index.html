@@ -12,9 +12,9 @@
   <title>Коллекция Lay’s — фотокаталог</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js?v=1"></script>
-  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" href="./styles.css?v=16">
   <link rel="stylesheet" href="./check/check.css?v=1">
-  <script type="module" src="./app.mjs?v=29"></script>
+  <script type="module" src="./app.mjs?v=30"></script>
 </head>
 <body>
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
@@ -123,6 +123,15 @@
         </svg>
       </div>
       <h1 id="wishes-title"><span>Желания</span></h1>
+      <div id="wish-tools" hidden>
+        <p id="wish-count" role="status"></p>
+        <div class="wish-filters">
+          <div class="filter-select"><label for="wish-country">Страна</label><select id="wish-country"></select></div>
+          <div class="filter-select"><label for="wish-type">Вид продукта</label><select id="wish-type"></select></div>
+          <div class="filter-select filter-flavor"><label for="wish-flavor">Вкус</label><select id="wish-flavor"></select></div>
+          <button type="button" class="reset-button" id="wish-reset">Сбросить <span aria-hidden="true">↺</span></button>
+        </div>
+      </div>
       <p class="hero-description">Здесь появятся вкусы и варианты упаковок, которые я хочу найти и купить.</p>
       <a class="yellow-button" href="#catalog">Перейти в каталог</a>
     </section>

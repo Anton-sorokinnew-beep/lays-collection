@@ -1,1 +1,199 @@
-{"items":[]}
+{
+  "items": [
+    {
+      "id": "2403f62202948d4b",
+      "country": "Нидерланды",
+      "type": "Тубус",
+      "flavor": "Сыр начо · Bugles",
+      "image": "images/lists/2403f62202948d4b.webp",
+      "weightGrams": 135,
+      "ozonUrl": "https://ozon.ru/t/loSdPh3",
+      "ozonSku": "6771554803"
+    },
+    {
+      "id": "e484de650692bf45",
+      "country": "Нидерланды",
+      "type": "Тубус",
+      "flavor": "Паприка · MAX",
+      "image": "images/lists/e484de650692bf45.webp",
+      "weightGrams": 125,
+      "ozonUrl": "https://ozon.ru/t/1Npq2a3",
+      "ozonSku": "6781199730"
+    },
+    {
+      "id": "a82fa59eac983e44",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Острый маринованный утиный язык",
+      "image": "images/lists/a82fa59eac983e44.webp",
+      "weightGrams": 40,
+      "packCount": 3,
+      "ozonUrl": "https://ozon.ru/t/nrcosXJ",
+      "ozonSku": "6805506704"
+    },
+    {
+      "id": "637fb2d740de323f",
+      "country": "Тайвань",
+      "type": "Рифленые",
+      "flavor": "Рыбный хот-пот с соусом сате",
+      "image": "images/lists/637fb2d740de323f.webp",
+      "weightGrams": 70,
+      "packCount": 2,
+      "ozonUrl": "https://ozon.ru/t/l1bY6VO",
+      "ozonSku": "5804208310"
+    },
+    {
+      "id": "94ee396e07f07b27",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Крабовая палочка",
+      "image": "images/lists/94ee396e07f07b27.webp",
+      "weightGrams": 70,
+      "packCount": 2,
+      "ozonUrl": "https://ozon.ru/t/yefAZT5",
+      "ozonSku": "5804386779"
+    },
+    {
+      "id": "877c4e27bc8f8da1",
+      "country": "Тайвань",
+      "type": "Рифленые",
+      "flavor": "Аргентинский стейк с чимичурри",
+      "image": "images/lists/877c4e27bc8f8da1.webp",
+      "weightGrams": 70,
+      "packCount": 2,
+      "ozonUrl": "https://ozon.ru/t/r9YOdZK",
+      "ozonSku": "5812601965"
+    },
+    {
+      "id": "665561edb76838dd",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Курица в кунжутном масле",
+      "image": "images/lists/665561edb76838dd.webp",
+      "weightGrams": 70,
+      "ozonUrl": "https://ozon.ru/t/l15vsiT",
+      "ozonSku": "5751694295"
+    },
+    {
+      "id": "fab555e0af5b2eaa",
+      "country": "Таиланд",
+      "type": "Тубус",
+      "flavor": "Сыр чеддер · Stax",
+      "image": "images/lists/fab555e0af5b2eaa.webp",
+      "weightGrams": 100,
+      "ozonUrl": "https://ozon.ru/t/3Q2ETEf",
+      "ozonSku": "5675683795"
+    },
+    {
+      "id": "4afabca17a689347",
+      "country": "Таиланд",
+      "type": "Классика",
+      "flavor": "Дуриан · Durian Delight",
+      "image": "images/lists/4afabca17a689347.webp",
+      "weightGrams": 44,
+      "packCount": 2,
+      "ozonUrl": "https://ozon.ru/t/tPXXozg",
+      "ozonSku": "5939472571"
+    },
+    {
+      "id": "8ab3cf5c0faefd78",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Чеддер и сметана",
+      "image": "images/lists/8ab3cf5c0faefd78.webp",
+      "weightGrams": 180,
+      "ozonUrl": "https://ozon.ru/t/Ax6Fn8p",
+      "ozonSku": "5955129959"
+    },
+    {
+      "id": "097c6e12085e590b",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Корейское барбекю пулькоги",
+      "image": "images/lists/097c6e12085e590b.webp",
+      "weightGrams": 100,
+      "ozonUrl": "https://ozon.ru/t/a8GgXfQ",
+      "ozonSku": "5970725891"
+    },
+    {
+      "id": "9cc17390c68bf3f8",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Острая курица по-корейски",
+      "image": "images/lists/9cc17390c68bf3f8.webp",
+      "weightGrams": 100,
+      "ozonUrl": "https://ozon.ru/t/9oLfVZW",
+      "ozonSku": "6033327630"
+    },
+    {
+      "id": "41b770d75013aa2a",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Моллюски на пару с саке",
+      "image": "images/lists/41b770d75013aa2a.webp",
+      "weightGrams": 69,
+      "ozonUrl": "https://ozon.ru/t/D4V6nZA",
+      "ozonSku": "6092647993"
+    },
+    {
+      "id": "ede237f9e413f00a",
+      "country": "Тайвань",
+      "type": "Рифленые",
+      "flavor": "Якитори в соусе терияки",
+      "image": "images/lists/ede237f9e413f00a.webp",
+      "weightGrams": 70,
+      "ozonUrl": "https://ozon.ru/t/OypViyb",
+      "ozonSku": "6210076056"
+    },
+    {
+      "id": "e0c4b0d8db553df9",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Дуриан",
+      "image": "images/lists/e0c4b0d8db553df9.webp",
+      "weightGrams": 72,
+      "ozonUrl": "https://ozon.ru/t/9ifLkbe",
+      "ozonSku": "6562448888"
+    },
+    {
+      "id": "a4a92b301400b7cb",
+      "country": "Турция",
+      "type": "Классика",
+      "flavor": "Сладко-острый мёд",
+      "image": "images/lists/a4a92b301400b7cb.webp",
+      "weightGrams": 125,
+      "ozonUrl": "https://ozon.ru/t/TUeLD34",
+      "ozonSku": "6655905682"
+    },
+    {
+      "id": "1280f09e2735c6b0",
+      "country": "Польша",
+      "type": "Разное",
+      "flavor": "Сыр начо · Bugles",
+      "image": "images/lists/1280f09e2735c6b0.webp",
+      "weightGrams": 75,
+      "ozonUrl": "https://ozon.ru/t/bmC9B9j",
+      "ozonSku": "6741866170"
+    },
+    {
+      "id": "8c058a806fed3634",
+      "country": "США",
+      "type": "Классика",
+      "flavor": "Сладко-острое барбекю по-южному",
+      "image": "images/lists/8c058a806fed3634.webp",
+      "weightGrams": 184.2,
+      "ozonUrl": "https://ozon.ru/t/nrfN4ht",
+      "ozonSku": "6762129326"
+    },
+    {
+      "id": "696bd3b824544324",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Морское ушко · Prosperity Abalone",
+      "image": "images/lists/696bd3b824544324.webp",
+      "weightGrams": 150,
+      "ozonUrl": "https://ozon.ru/t/wfgpq8R",
+      "ozonSku": "6652438431"
+    }
+  ]
+}
