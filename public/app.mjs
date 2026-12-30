@@ -1,6 +1,6 @@
-import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=10';
+import { FLAGS, countryLabel, compare, plural, searchText, selectItems, facetCounts, indexVariants, pickHeroPhotos, readState, stateParams } from './core.mjs?v=11';
 import photoCrops from './photo-crops.mjs?v=11';
-import { setupCheck } from './check/check.mjs';
+import { setupCheck } from './check/check.mjs?v=2';
 
 const $ = (id) => document.getElementById(id);
 const PAGE_SIZE = 24;

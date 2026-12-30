@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "id": "a2a61afd283cae2c",
+      "country": "Сингапур",
+      "type": "Классика",
+      "flavor": "Разливное пиво · Holiday Edition",
+      "image": "images/lists/a2a61afd283cae2c.webp",
+      "weightGrams": 100
+    },
+    {
       "id": "9854c2b29411025a",
       "country": "Тайвань",
       "type": "Классика",
