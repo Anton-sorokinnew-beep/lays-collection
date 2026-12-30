@@ -1,6 +1,126 @@
 {
   "items": [
     {
+      "id": "26ce3b6f5ad1ad42",
+      "country": "Страна уточняется",
+      "type": "Классика",
+      "flavor": "Крем-брюле · Holiday Edition",
+      "image": "images/lists/26ce3b6f5ad1ad42.webp",
+      "weightGrams": 100
+    },
+    {
+      "id": "f4ab80925e429c86",
+      "country": "Китай",
+      "type": "Из печи",
+      "flavor": "Морская соль и чёрный перец",
+      "image": "images/lists/f4ab80925e429c86.webp",
+      "weightGrams": 22
+    },
+    {
+      "id": "a2ee29e54766f05f",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Острая утиная шея",
+      "image": "images/lists/a2ee29e54766f05f.webp",
+      "weightGrams": 56
+    },
+    {
+      "id": "e0cb6d5f32fdb17e",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Курица с чили · Лацзыцзи",
+      "image": "images/lists/e0cb6d5f32fdb17e.webp",
+      "weightGrams": 56
+    },
+    {
+      "id": "6bf86170b8454ed0",
+      "country": "Таиланд",
+      "type": "Классика",
+      "flavor": "Кориандр",
+      "image": "images/lists/6bf86170b8454ed0.webp",
+      "weightGrams": 44
+    },
+    {
+      "id": "271a350c22235453",
+      "country": "Нидерланды",
+      "type": "Тубус",
+      "flavor": "Выдержанный чеддер и лук · Wavy",
+      "image": "images/lists/271a350c22235453.webp",
+      "weightGrams": 115
+    },
+    {
+      "id": "c684867366551353",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Жареный морской гребешок",
+      "image": "images/lists/c684867366551353.webp",
+      "weightGrams": 59.5
+    },
+    {
+      "id": "adba011042a825fa",
+      "country": "Гонконг",
+      "type": "Классика",
+      "flavor": "Креветка с солёным яичным желтком",
+      "image": "images/lists/adba011042a825fa.webp",
+      "weightGrams": 170
+    },
+    {
+      "id": "ac2aa9db172ec7cb",
+      "country": "Китай",
+      "type": "Чипсы с соусом",
+      "flavor": "Кисло-сладкий соус",
+      "image": "images/lists/ac2aa9db172ec7cb.webp",
+      "weightGrams": 80
+    },
+    {
+      "id": "47b45bfdc4d7d171",
+      "country": "Китай",
+      "type": "Чипсы с соусом",
+      "flavor": "Зелёный сычуаньский перец",
+      "image": "images/lists/47b45bfdc4d7d171.webp",
+      "weightGrams": 80
+    },
+    {
+      "id": "15680792339ea8a4",
+      "country": "Тайвань",
+      "type": "Рифленые",
+      "flavor": "Свиные рёбрышки на гриле",
+      "image": "images/lists/15680792339ea8a4.webp",
+      "weightGrams": 59.5
+    },
+    {
+      "id": "659a20655154462c",
+      "country": "Китай",
+      "type": "Классика",
+      "flavor": "Солёный яичный желток с остринкой",
+      "image": "images/lists/659a20655154462c.webp",
+      "weightGrams": 70
+    },
+    {
+      "id": "74458ac34c3da89a",
+      "country": "Китай",
+      "type": "Чипсы с соусом",
+      "flavor": "Сальса из томатов и чили",
+      "image": "images/lists/74458ac34c3da89a.webp",
+      "weightGrams": 80
+    },
+    {
+      "id": "55403180bc4ab34d",
+      "country": "Китай",
+      "type": "Стикс",
+      "flavor": "Солёная карамель",
+      "image": "images/lists/55403180bc4ab34d.webp",
+      "weightGrams": 18
+    },
+    {
+      "id": "c5de47ebb394530c",
+      "country": "Китай",
+      "type": "Из печи",
+      "flavor": "Томат и базилик",
+      "image": "images/lists/c5de47ebb394530c.webp",
+      "weightGrams": 22
+    },
+    {
       "id": "a2a61afd283cae2c",
       "country": "Сингапур",
       "type": "Классика",

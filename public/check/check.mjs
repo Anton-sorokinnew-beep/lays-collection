@@ -1,5 +1,5 @@
 import { validate } from './files.mjs';
-import { countryLabel, FLAGS } from '../core.mjs?v=11';
+import { countryLabel, FLAGS } from '../core.mjs?v=12';
 
 const $ = id => document.getElementById('check-' + id);
 const modal = document.getElementById('photo-check');
