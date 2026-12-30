@@ -1,6 +1,38 @@
 {
   "items": [
     {
+      "id": "dd068225bb866eb3",
+      "country": "Тайвань",
+      "type": "Классика",
+      "flavor": "Озёрная соль",
+      "image": "images/lists/dd068225bb866eb3.webp",
+      "weightGrams": 59.5
+    },
+    {
+      "id": "b283158fbc299a33",
+      "country": "Тайвань",
+      "type": "Рифленые",
+      "flavor": "Хрустящая куриная ножка",
+      "image": "images/lists/b283158fbc299a33.webp",
+      "weightGrams": 85
+    },
+    {
+      "id": "290722436d13058a",
+      "country": "Тайвань",
+      "type": "Рифленые",
+      "flavor": "Курица с перцем · Deep Ridged",
+      "image": "images/lists/290722436d13058a.webp",
+      "weightGrams": 78
+    },
+    {
+      "id": "ee41dee056e47d34",
+      "country": "Таиланд",
+      "type": "Рифленые",
+      "flavor": "Королевский краб с соусом XO",
+      "image": "images/lists/ee41dee056e47d34.webp",
+      "weightGrams": 105
+    },
+    {
       "id": "26ce3b6f5ad1ad42",
       "country": "Тайвань",
       "type": "Классика",
